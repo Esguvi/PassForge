@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PassForge - Generador seguro de contraseñas</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="icon" href="/assets/img/favicon.ico" />
+    <meta
+      name="description"
+      content="Generador seguro de contraseñas · 100% local · sin servidor"
+    />
+    <meta
+      name="keywords"
+      content="generador de contraseñas, password generator, generador de passwords, generador de claves, generador de contraseñas seguro, generador de contraseñas aleatorias, generador de contraseñas fuerte, generador de contraseñas gratis, generador de contraseñas online, generador de contraseñas local, generador de contraseñas sin servidor, generador de contraseñas offline, generador de contraseñas sin conexión, generador de contraseñas privado, generador de contraseñas seguro y confiable, generador de contraseñas para proteger cuentas, generador de contraseñas para proteger información, generador de contraseñas para proteger datos, generador de contraseñas para proteger identidad, generador de contraseñas para proteger privacidad, generador de contraseñas para proteger seguridad, generador de contraseñas para proteger dispositivos, generador de contraseñas para proteger redes, generador de contraseñas para proteger sistemas, generador de contraseñas para proteger aplicaciones, generador de contraseñas para proteger servicios, generador de contraseñas para proteger sitios web, generador de contraseñas para proteger cuentas en línea, generador de contraseñas para proteger cuentas de correo electrónico, generador de contraseñas para proteger cuentas de redes sociales, generador de contraseñas para proteger cuentas bancarias, generador de contraseñas para proteger cuentas de comercio electrónico, generador de contraseñas para proteger cuentas de juegos en línea, generador de contraseñas para proteger cuentas de almacenamiento en la nube, generador de contraseñas para proteger cuentas de mensajería instantánea, generador de contraseñas para proteger cuentas de videoconferencia, generador de contraseñas para proteger cuentas de streaming, generador de contraseñas para proteger cuentas de compras en línea, generador de contraseñas para proteger cuentas de servicios financieros, generador de contraseñas para proteger cuentas de servicios gubernamentales, generador de contraseñas para proteger cuentas de servicios educativos, generador de contraseñas para proteger cuentas de servicios médicos, generador de contraseñas para proteger cuentas de servicios legales, generador de contraseñas para proteger cuentas de servicios profesionales, generador de contraseñas para proteger cuentas de servicios empresariales, generador de contraseñas para proteger cuentas de servicios comunitarios, generador de contraseñas para proteger cuentas de servicios sociales, generador de contraseñas para proteger cuentas de servicios culturales, generador de contraseñas para proteger cuentas de servicios recreativos, generador de contraseñas para proteger cuentas de servicios deportivos"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">Pass<span>Forge</span></div>
+      <p>generador seguro de contraseñas · 100% local · sin servidor</p>
+    </header>
+
+    <div class="card">
+      <div class="output-wrap">
+        <div id="password-display" class="empty">
+          pulsa generar para crear una contraseña
+        </div>
+        <button class="copy-btn" id="copy-btn" onclick="copyPassword()">
+          [ copiar ]
+        </button>
+      </div>
+
+      <div class="entropy-section">
+        <div class="entropy-header">
+          <span class="entropy-label">Entropía</span>
+          <span id="entropy-value">— bits</span>
+        </div>
+        <div class="entropy-bar-bg">
+          <div id="entropy-bar"></div>
+        </div>
+        <span id="strength-label" style="color: var(--muted)">—</span>
+      </div>
+
+      <div id="common-warning">
+        Esta contraseña está en listas de contraseñas comprometidas conocidas.
+      </div>
+
+      <div class="section-label">Configuración</div>
+
+      <div class="length-row">
+        <label>Longitud</label>
+        <input
+          type="range"
+          id="length-slider"
+          min="8"
+          max="64"
+          value="16"
+          oninput="onLengthChange(this.value)"
+        />
+        <span id="length-val">16</span>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle-item active" id="lbl-upper">
+          <input type="checkbox" id="chk-upper" checked />
+          <div class="toggle-dot"></div>
+          <div class="toggle-text">
+            Mayúsculas<span class="toggle-chars">A–Z</span>
+          </div>
+        </label>
+        <label class="toggle-item active" id="lbl-lower">
+          <input type="checkbox" id="chk-lower" checked />
+          <div class="toggle-dot"></div>
+          <div class="toggle-text">
+            Minúsculas<span class="toggle-chars">a–z</span>
+          </div>
+        </label>
+        <label class="toggle-item active" id="lbl-numbers">
+          <input type="checkbox" id="chk-numbers" checked />
+          <div class="toggle-dot"></div>
+          <div class="toggle-text">
+            Números<span class="toggle-chars">0–9</span>
+          </div>
+        </label>
+        <label class="toggle-item active" id="lbl-symbols">
+          <input type="checkbox" id="chk-symbols" checked />
+          <div class="toggle-dot"></div>
+          <div class="toggle-text">
+            Símbolos<span class="toggle-chars">!@#$%^&*</span>
+          </div>
+        </label>
+      </div>
+
+      <button class="gen-btn" onclick="generate()">
+        [ generar contraseña ]
+      </button>
+    </div>
+
+    <div class="card check-card">
+      <div class="section-label">Analizar contraseña existente</div>
+      <div class="check-input-row">
+        <input
+          type="password"
+          id="check-input"
+          placeholder="escribe o pega una contraseña..."
+          oninput="onCheckInput()"
+        />
+        <button class="check-btn" onclick="analyzeExisting()">
+          [ analizar ]
+        </button>
+      </div>
+      <div id="check-result">
+        <div class="check-grid">
+          <div class="check-item">
+            <div class="check-item-label">Entropía</div>
+            <div class="check-item-val" id="r-entropy">—</div>
+          </div>
+          <div class="check-item">
+            <div class="check-item-label">Fortaleza</div>
+            <div class="check-item-val" id="r-strength">—</div>
+          </div>
+          <div class="check-item">
+            <div class="check-item-label">Longitud</div>
+            <div class="check-item-val" id="r-length">—</div>
+          </div>
+          <div class="check-item">
+            <div class="check-item-label">En lista negra</div>
+            <div class="check-item-val" id="r-common">—</div>
+          </div>
+          <div class="check-item" style="grid-column: span 2">
+            <div class="check-item-label">Composición</div>
+            <div
+              class="check-item-val"
+              id="r-composition"
+              style="font-size: 0.72rem; line-height: 1.7"
+            >
+              —
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      toda la generación y análisis ocurre en tu navegador · ningún dato sale de
+      tu dispositivo<br />
+      <span style="margin-top: 6px; display: inline-block">
+        © Copyright <span id="year"></span>
+        <span style="color: var(--green)">ESGUVI</span>
+      </span>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>
