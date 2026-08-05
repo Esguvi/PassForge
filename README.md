@@ -4,52 +4,51 @@
 
 ## PassForge
 
-PassForge es una aplicación web ligera desarrollada en HTML, CSS y JavaScript que permite generar contraseñas seguras de forma completamente local. Todas las operaciones se realizan en el navegador del usuario, garantizando privacidad total y eliminando la necesidad de servidores externos.
+PassForge es una aplicación web ligera desarrollada en HTML, CSS y JavaScript que permite generar contraseñas seguras de forma completamente local. Todas las operaciones de generación y análisis se realizan en el navegador del usuario, garantizando privacidad total. La única conexión externa es la descarga automática de una lista pública de contraseñas comunes para mejorar la detección de contraseñas comprometidas.
 
 ## Características 🌟
 
 ### Generación Segura de Contraseñas
 
-* Generación criptográficamente segura utilizando las APIs nativas del navegador.
-* Contraseñas aleatorias y robustas para proteger cuentas y servicios.
+- Generación criptográficamente segura utilizando las APIs nativas del navegador.
+- Contraseñas aleatorias y robustas para proteger cuentas y servicios.
 
 ### Configuración Personalizable
 
-* Longitud ajustable entre 8 y 64 caracteres.
-* Inclusión opcional de:
-
-  * Letras mayúsculas (A-Z)
-  * Letras minúsculas (a-z)
-  * Números (0-9)
-  * Símbolos especiales
+- Longitud ajustable entre 8 y 64 caracteres.
+- Inclusión opcional de:
+  - Letras mayúsculas (A-Z)
+  - Letras minúsculas (a-z)
+  - Números (0-9)
+  - Símbolos especiales
 
 ### Análisis de Fortaleza
 
-* Cálculo de entropía en bits.
-* Evaluación visual del nivel de seguridad.
-* Indicador de fortaleza de la contraseña.
+- Cálculo de entropía en bits.
+- Evaluación visual del nivel de seguridad.
+- Indicador de fortaleza de la contraseña.
 
 ### Verificación de Contraseñas Existentes
 
-* Análisis de contraseñas ya creadas.
-* Comprobación de longitud y complejidad.
-* Detección de patrones débiles.
-* Verificación frente a listas de contraseñas comprometidas conocidas.
+- Análisis de contraseñas ya creadas.
+- Comprobación de longitud y complejidad.
+- Detección de patrones débiles.
+- Verificación frente a la lista SecLists 10k-most-common (se actualiza automáticamente desde GitHub, con fallback local).
 
-### Privacidad Total
+### Privacidad
 
-* 100% procesamiento local.
-* Sin servidores.
-* Sin bases de datos.
-* Sin recopilación de datos.
-* Sin envío de información a terceros.
+- Procesamiento local en el navegador del usuario.
+- Descarga puntual de la lista de contraseñas comunes desde GitHub (SecLists). No se envían contraseñas ni datos del usuario.
+- Sin bases de datos propias.
+- Sin recopilación de datos.
+- Sin envío de información personal a terceros.
 
 ## Tecnologías Utilizadas ⚙️
 
-* HTML5
-* CSS3
-* JavaScript (Vanilla JS)
-* Web Crypto API
+- HTML5
+- CSS3
+- JavaScript (Vanilla JS)
+- Web Crypto API
 
 ## Estructura del Proyecto 📁
 
@@ -94,7 +93,6 @@ index.html
 ```
 
 en cualquier navegador moderno.
-
 También puedes utilizar un servidor local:
 
 ```bash
@@ -121,22 +119,21 @@ http://localhost:8000
 1. Introduce una contraseña existente en el apartado de análisis.
 2. Haz clic en **[ Analizar ]**.
 3. Consulta:
-
-   * Entropía
-   * Fortaleza
-   * Longitud
-   * Composición
-   * Estado en listas negras
+   - Entropía
+   - Fortaleza
+   - Longitud
+   - Composición
+   - Estado en listas negras
 
 ## Seguridad 🔒
 
 PassForge ha sido diseñado siguiendo principios de privacidad y seguridad:
 
-* No almacena contraseñas.
-* No transmite datos por internet.
-* Utiliza generación aleatoria segura del navegador.
-* Funciona completamente offline.
-* El análisis se realiza localmente en el dispositivo del usuario.
+- No almacena contraseñas.
+- La única conexión externa es la descarga de la lista pública de contraseñas comunes desde GitHub (SecLists). No se transmiten contraseñas ni datos del usuario a ningún servidor.
+- Si la descarga falla, la aplicación funciona con una lista local integrada.
+- Utiliza generación aleatoria segura del navegador.
+- El análisis se realiza localmente en el dispositivo del usuario.
 
 ## Objetivo del Proyecto 🎯
 
@@ -175,10 +172,10 @@ Este proyecto está bajo la licencia MIT. Consulta el archivo LICENSE para más 
 
 **Desarrollado por ESGUVI**
 
-* Email: [esguvioficial@gmail.com](mailto:esguvioficial@gmail.com)
-* GitHub: https://github.com/Esguvi
-* Portfolio: https://esguvi.com
-* LinkedIn: Víctor Escaso Gutiérrez
+- Email: [esguvioficial@gmail.com](mailto:esguvioficial@gmail.com)
+- GitHub: https://github.com/Esguvi
+- Portfolio: https://esguvi.com
+- LinkedIn: [Víctor Escaso Gutiérrez](https://es.linkedin.com/in/victor-escaso-gutierrez)
 
 ---
 
